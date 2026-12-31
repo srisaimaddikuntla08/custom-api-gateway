@@ -2,7 +2,6 @@ package com.gatekeeper.api_management_service.entity;
 
 
 import jakarta.persistence.*;
-import jdk.jfr.Enabled;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -14,7 +13,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Organaisation {
+public class Organization {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,8 +27,6 @@ public class Organaisation {
 
     private LocalDateTime created_at;
     private LocalDateTime updated_at;
-
-
-
+    private LocalDateTime deleted_at;
 
 }

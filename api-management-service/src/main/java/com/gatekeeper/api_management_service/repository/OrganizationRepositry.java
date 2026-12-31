@@ -1,4 +1,24 @@
 package com.gatekeeper.api_management_service.repository;
 
-public class OrganizationRepositry {
+import com.gatekeeper.api_management_service.entity.Organization;
+import com.gatekeeper.api_management_service.entity.OrganizationStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface OrganizationRepositry extends JpaRepository<Organization,Long> {
+
+
+    boolean existsByNameIgnoreCase(String name);
+
+    boolean existsBySlugIgnoreCase(String slug);
+
+    List<Organization> findAllByStatusNot(OrganizationStatus status);
+
+    Optional<Organization> findByIdAndStatusNot(Long id, OrganizationStatus status);
+
+
 }
