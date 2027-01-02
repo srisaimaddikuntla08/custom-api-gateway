@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/af33f753-779d-4aae-9410-43dcac8bccff/console.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/api-management-service/src/main/resources/db/migration/V1__create_api_management.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/api-management-service/src/main/resources/db/migration/V2__see_management_roles.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/api-management-service/src/main/resources/db/migration/V3__seed-platform-accounts.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/mysql/init/01-create-service-databases.sql" dialect="GenericSQL" />
+    <file url="PROJECT" dialect="MySQL" />
   </component>
 </project>

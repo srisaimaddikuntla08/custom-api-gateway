@@ -15,6 +15,7 @@ import com.gatekeeper.api_management_service.repository.ManagementUserRepository
 import com.gatekeeper.api_management_service.repository.OrganizationRepositry;
 import com.gatekeeper.api_management_service.repository.RoleRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -30,16 +31,20 @@ public class PlatformOrganizationService {
     private final OrganizationRepositry organizationRepositry;
     private final ManagementUserRepository managementUserRepository;
     private final RoleRepository roleRepository;
-    private PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
-    public PlatformOrganizationService(OrganizationRepositry organizationRepositry,ManagementUserRepository managementUserRepository,RoleRepository roleRepository){
+    public PlatformOrganizationService(OrganizationRepositry organizationRepositry,ManagementUserRepository managementUserRepository,RoleRepository roleRepository,PasswordEncoder passwordEncoder){
         this.organizationRepositry = organizationRepositry;
         this.managementUserRepository = managementUserRepository;
         this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
+
     }
 
     public OrganizationResponse create(OrganizationRequest request){
          long startedAt = System.nanoTime();
+
+
 
          chekUnique(request.getName(),request.getSlug(),null);
 
@@ -98,6 +103,7 @@ public class PlatformOrganizationService {
                 organizationRepositry.findAllByStatusNot(OrganizationStatus.DELETED)) {
             response.add(OrganizationResponse.from(organization));
         }
+
         return response;
     }
 
